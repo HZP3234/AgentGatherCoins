@@ -1,0 +1,102 @@
+{
+  "_comment": "与 Unity Assets/Scripts/RLGameController.cs 及 PPOInference.cs 严格逐项对齐的场景与规则配置。修改任一侧时必须同步另一侧。",
+  "episode": {
+    "half_size": 32.0,
+    "dt": 0.1,
+    "duration": 120.0,
+    "max_steps": 1200,
+    "pickup_radius": 2.5
+  },
+  "coin": {
+    "spawn_interval": 5.0,
+    "lifetime": 15.0,
+    "values": [150.0, 100.0, 50.0],
+    "prob_ratio": [1, 2, 4],
+    "slots": 4
+  },
+  "dirt": {
+    "spawn_interval": 10.0,
+    "lifetime": 20.0,
+    "penalty": -150.0,
+    "slots": 3
+  },
+  "agent": {
+    "speed": 10.0,
+    "boost_speed": 20.0,
+    "boost_duration": 5.0,
+    "boost_max_uses": 2,
+    "jump": false
+  },
+  "observation": {
+    "dim": 45,
+    "global_dim": 5,
+    "coin_slot_dim": 7,
+    "dirt_slot_dim": 4,
+    "layout": {
+      "global": [
+        "obs[0] = remaining_time / 120",
+        "obs[1] = boost_uses_left / 2",
+        "obs[2] = boost_remaining / 5",
+        "obs[3] = agent_x / 32",
+        "obs[4] = agent_z / 32"
+      ],
+      "coin_slot_i_base_5_plus_7i": [
+        "+0 present(0/1)",
+        "+1 (coin_x - agent_x)/32",
+        "+2 (coin_z - agent_z)/32",
+        "+3..+5 one-hot(kind: 0=big150,1=mid100,2=small50)",
+        "+6 life/15"
+      ],
+      "dirt_slot_i_base_33_plus_4i": [
+        "+0 present(0/1)",
+        "+1 (dirt_x - agent_x)/32",
+        "+2 (dirt_z - agent_z)/32",
+        "+3 life/20"
+      ]
+    }
+  },
+  "action": {
+    "move_count": 9,
+    "boost_count": 2,
+    "move_directions_xz": [
+      [0.0, 0.0],
+      [0.0, 1.0],
+      [0.7071067811865476, 0.7071067811865476],
+      [1.0, 0.0],
+      [0.7071067811865476, -0.7071067811865476],
+      [0.0, -1.0],
+      [-0.7071067811865476, -0.7071067811865476],
+      [-1.0, 0.0],
+      [-0.7071067811865476, 0.7071067811865476]
+    ]
+  },
+  "reward": {
+    "scale": 0.01,
+    "note": "训练时把原始价值变化乘以 scale 稳定数值；评估与 Unity 结算均使用原始价值。"
+  },
+  "ppo": {
+    "num_envs": 16,
+    "rollout_steps": 128,
+    "total_timesteps": 1500000,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip_eps": 0.2,
+    "value_coef": 0.5,
+    "entropy_coef": 0.01,
+    "lr": 0.0003,
+    "epochs": 10,
+    "minibatch_size": 256,
+    "hidden_dim": 64,
+    "max_grad_norm": 0.5,
+    "eval_episodes": 12,
+    "checkpoint_every": 150000,
+    "seed": 42
+  },
+  "export": {
+    "onnx_path": "D:\\Unity\\project\\AgentGatherCoins\\training_model\\result\\ppo_gather.onnx",
+    "checkpoint_dir": "checkpoints",
+    "opset_version": 13,
+    "input_name": "obs",
+    "output_names": ["move_logits", "boost_logits"]
+  }
+}

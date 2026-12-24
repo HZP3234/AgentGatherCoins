@@ -28,11 +28,20 @@ public class GameManager : MonoBehaviour
   [Header("Game Settings")]
   [SerializeField] public Transform plane;
   [SerializeField] public float totalTime = 120f;
+  
+  [Header("Camera")]
+  [SerializeField] public CameraController cameraController;
 
-  private float remainingTime;
-  private bool isCounting=false;
+  public float remainingTime;
+  private bool isCounting = false;
   private GameObject agentInstance;
   private int totalValue = 0;
+
+  /// <summary>是否已按下 Start 按钮（物品生成的前置条件）。</summary>
+  public bool IsGameStarted { get; private set; } = false;
+
+  /// <summary>倒计时是否已结束（结束后不再生成并清理所有物体）。</summary>
+  public bool IsTimeUp { get; private set; } = false;
 
   void Start()
   {
@@ -50,6 +59,8 @@ public class GameManager : MonoBehaviour
       
       //初始化参数
       remainingTime = totalTime;
+      IsGameStarted = false;
+      IsTimeUp = false;
   }
 
   void Update()
@@ -61,6 +72,7 @@ public class GameManager : MonoBehaviour
           {
               remainingTime = 0f;
               isCounting = false;
+              IsTimeUp = true;            // 标记倒计时结束
               recordButton.enabled = true;
               backButton.enabled = true;
           }
@@ -76,7 +88,7 @@ public class GameManager : MonoBehaviour
       return string.Format("{0:00}:{1:00}", minutes, remainder);
   }
 
-  void UpdateTimeText()
+  public void UpdateTimeText()
   {
       timeText.text = "剩余时间： " + FormatTime(remainingTime);
   }
@@ -89,6 +101,8 @@ public class GameManager : MonoBehaviour
   void OnStartClick()
   {
       isCounting = true;
+      IsGameStarted = true;   // 按下 Start 后才允许生成金币和脏物
+      IsTimeUp = false;
       startButton.enabled = false;
       readyButton.enabled = false;
       recordButton.enabled = false;
@@ -100,6 +114,8 @@ public class GameManager : MonoBehaviour
       UpdateTimeText();
       totalValue = 0;
       UpdateValueText();
+      IsGameStarted = false;  // 重置为未开始状态
+      IsTimeUp = false;
       
       if (agentPrefab != null)
       {
@@ -121,6 +137,12 @@ public class GameManager : MonoBehaviour
           }
 
           agentInstance = Instantiate(agentPrefab, spawnPos, Quaternion.identity);
+          
+          if (cameraController != null)
+          {
+              cameraController.SetTarget(agentInstance.transform);
+              cameraController.StopAutoRotate();   // Ready 后先不转，等 Start
+          }
       }
       
       startButton.enabled = true;
