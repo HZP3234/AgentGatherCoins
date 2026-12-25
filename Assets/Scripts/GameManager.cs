@@ -12,7 +12,6 @@ public class GameManager : MonoBehaviour
   [Header("UGUI")]
   public Button startButton;
   public Button readyButton;
-  public Button recordButton;
   public Button backButton;
 
   public Text timeText;
@@ -48,13 +47,11 @@ public class GameManager : MonoBehaviour
       //按钮的初始化
       readyButton.enabled = true;
       startButton.enabled = false;
-      recordButton.enabled = false;
       backButton.enabled = true;
       
       //按钮监听事件
       startButton.onClick.AddListener(OnStartClick);
       readyButton.onClick.AddListener(OnReadyClick);
-      recordButton.onClick.AddListener(OnRecordClick);
       backButton.onClick.AddListener(OnBackClick);
       
       //初始化参数
@@ -72,8 +69,7 @@ public class GameManager : MonoBehaviour
           {
               remainingTime = 0f;
               isCounting = false;
-              IsTimeUp = true;            // 标记倒计时结束
-              recordButton.enabled = true;
+              IsTimeUp = true;
               backButton.enabled = true;
           }
           UpdateTimeText();
@@ -103,9 +99,12 @@ public class GameManager : MonoBehaviour
       isCounting = true;
       IsGameStarted = true;   // 按下 Start 后才允许生成金币和脏物
       IsTimeUp = false;
+      
+      AgentController controller = FindAgentController();
+      if (controller != null) controller.StartRunning();
+
       startButton.enabled = false;
       readyButton.enabled = false;
-      recordButton.enabled = false;
   }
 
   void OnReadyClick()
@@ -137,7 +136,11 @@ public class GameManager : MonoBehaviour
           }
 
           agentInstance = Instantiate(agentPrefab, spawnPos, Quaternion.identity);
-          
+
+          // 把小球实例绑定给 AgentController（兼容脚本挂在小球 Prefab 或场景空物体上）
+          AgentController controller = FindAgentController();
+          if (controller != null) controller.BindAgent(agentInstance.transform);
+
           if (cameraController != null)
           {
               cameraController.SetTarget(agentInstance.transform);
@@ -149,9 +152,15 @@ public class GameManager : MonoBehaviour
       readyButton.enabled = false;
   }
 
-  void OnRecordClick()
+  /// <summary>优先从当前小球实例取控制器，取不到再从场景中查找（适配控制器挂在空物体上的情况）。</summary>
+  AgentController FindAgentController()
   {
-      Debug.Log("Recording...");
+      if (agentInstance != null)
+      {
+          AgentController ac = agentInstance.GetComponent<AgentController>();
+          if (ac != null) return ac;
+      }
+      return FindObjectOfType<AgentController>();
   }
 
   void OnBackClick()

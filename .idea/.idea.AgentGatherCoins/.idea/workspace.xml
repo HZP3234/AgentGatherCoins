@@ -5,9 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="56151a91-4d21-4534-a62e-30d9fc5431d4" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.AgentGatherCoins/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.AgentGatherCoins/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AgentGatherCoins/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/GameScene.scene" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/GameScene.scene" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/IndexScene.scene" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/IndexScene.scene" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AgentController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AgentController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/IndexController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/IndexController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,6 +98,8 @@
       <workItem from="1798102704405" duration="291000" />
       <workItem from="1798113704482" duration="1663000" />
       <workItem from="1798123015743" duration="2991000" />
+      <workItem from="1798184188239" duration="2096000" />
+      <workItem from="1798186910942" duration="890000" />
     </task>
     <servers />
   </component>
